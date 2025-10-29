@@ -1,207 +1,155 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.fft import fft, ifft
+from scipy.optimize import curve_fit
+def exp_decay(t, A, alpha,B):
+    return A * np.exp(-alpha * t)+ B
+path= 'E:/Gate tomography/Absorption/New'
+data1 = np.loadtxt(path + '/1c.dat', delimiter=',')
+data4 = np.loadtxt(path + '/4c.dat', delimiter=',')
+data8 = np.loadtxt(path + '/8c.dat', delimiter=',')
+data12 = np.loadtxt(path + '/12c.dat', delimiter=',')
+data16 = np.loadtxt(path + '/16c.dat', delimiter=',')
+data20 = np.loadtxt(path + '/20c.dat', delimiter=',')
+datad1 = np.loadtxt(path + '/1cd.dat', delimiter=',')
+datad4 = np.loadtxt(path + '/4cd.dat', delimiter=',')
+datad8 = np.loadtxt(path + '/8cd.dat', delimiter=',')
+datad12 = np.loadtxt(path + '/12cd.dat', delimiter=',')
+datad16 = np.loadtxt(path + '/16cd.dat', delimiter=',')
+datad20 = np.loadtxt(path + '/20cd.dat', delimiter=',')
+datan1 = np.loadtxt(path + '/1cn.dat', delimiter=',')
+datan4 = np.loadtxt(path + '/4cn.dat', delimiter=',')
+datan8 = np.loadtxt(path + '/8cn.dat', delimiter=',')
+datan12 = np.loadtxt(path + '/12cn.dat', delimiter=',')
+datan16 = np.loadtxt(path + '/16cn.dat', delimiter=',')
+datan20 = np.loadtxt(path + '/20cn.dat', delimiter=',')
+datand1 = np.loadtxt(path + '/1cdn.dat', delimiter=',')
+datand4 = np.loadtxt(path + '/4cdn.dat', delimiter=',')
+datand8 = np.loadtxt(path + '/8cdn.dat', delimiter=',')
+datand12 = np.loadtxt(path + '/12cdn.dat', delimiter=',')
+datand16 = np.loadtxt(path + '/16cdn.dat', delimiter=',')
+datand20 = np.loadtxt(path + '/20cdn.dat', delimiter=',')
 
-# C extensions
-*.so
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+time1= data1[:,0]
+volt1= data1[:,1]
+time4= data4[:,0]
+volt4= data4[:,1]
+time8= data8[:,0]
+volt8= data8[:,1]
+time12= data12[:,0]
+volt12= data12[:,1]
+time16= data16[:,0]
+volt16= data16[:,1]
+time20= data20[:,0]
+volt20= data20[:,1]
+timen1= datan1[:,0]
+voltn1= datan1[:,1]
+timen4= datan4[:,0]
+voltn4= datan4[:,1]
+timen8= datan8[:,0]
+voltn8= datan8[:,1]
+timen12= datan12[:,0]
+voltn12= datan12[:,1]
+timen16= datan16[:,0]
+voltn16= datan16[:,1]
+timen20= datan20[:,0]
+voltn20= datan20[:,1]
+timed1= datad1[:,0]
+voltd1= datad1[:,1]
+timed4= datad4[:,0]
+voltd4= datad4[:,1]
+timed8= datad8[:,0]
+voltd8= datad8[:,1]
+timed12= datad12[:,0]
+voltd12= datad12[:,1]
+timed16= datad16[:,0]
+voltd16= datad16[:,1]
+timed20= datad20[:,0]
+voltd20= datad20[:,1]
+timend1= datand1[:,0]
+voltnd1= datand1[:,1]
+timend4= datand4[:,0]
+voltnd4= datand4[:,1]
+timend8= datand8[:,0]
+voltnd8= datand8[:,1]
+timend12= datand12[:,0]
+voltnd12= datand12[:,1]
+timend16= datand16[:,0]
+voltnd16= datand16[:,1]
+timend20= datand20[:,0]
+voltnd20= datand20[:,1]
+c20=voltnd20/voltd20
+c16=voltnd16/voltd16
+c12=voltnd12/voltd12
+c8=voltnd8/voltd8
+c4=voltnd4/voltd4
+c1=voltnd1/voltd1
+# plt.plot(time1,c20)
 
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+fig, axs = plt.subplots(2, 3, figsize=(12, 6))  
+axs[0, 0].plot(time1, volt1)
+axs[0, 0].set_title('P=1uw')
+axs[0, 1].plot(time4, volt4)
+axs[0, 1].set_title('P=4uw')
+axs[0, 2].plot(time8, volt8)
+axs[0, 2].set_title('P=8uw')
+axs[1, 0].plot(time12, volt12)
+axs[1, 0].set_title('P=12uw')
+axs[1, 1].plot(time16, volt16)
+axs[1, 1].set_title('P=16uw')
+axs[1, 2].plot(time20, volt20)
+axs[1, 2].set_title('P=20uw')
+for ax in axs.flat:
+    ax.set_xlabel('Time')
+    ax.set_ylabel('Voltage')
+plt.tight_layout()
+plt.show()
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py.cover
-.hypothesis/
-.pytest_cache/
-cover/
-
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
-
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
-
-# UV
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#uv.lock
-
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poetry.lock
-#poetry.toml
-
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
-#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
-#pdm.lock
-#pdm.toml
-.pdm-python
-.pdm-build/
-
-# pixi
-#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-#pixi.lock
-#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
-#   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
-
-# Abstra
-# Abstra is an AI-powered process automation framework.
-# Ignore directories containing user credentials, local state, and settings.
-# Learn more at https://abstra.io/docs
-.abstra/
-
-# Visual Studio Code
-#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
-#  that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#  and can be added to the global gitignore or merged into this file. However, if you prefer, 
-#  you could uncomment the following to ignore the entire vscode folder
-# .vscode/
-
-# Ruff stuff:
-.ruff_cache/
-
-# PyPI configuration file
-.pypirc
-
-# Cursor
-#  Cursor is an AI-powered code editor. `.cursorignore` specifies files/directories to
-#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
-#  refer to https://docs.cursor.com/context/ignore-files
-.cursorignore
-.cursorindexingignore
-
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
+fig, axs = plt.subplots(2, 3, figsize=(12, 6))
+axs[0, 0].plot(timen1, voltn1)
+axs[0, 0].set_title('P=1uw before the cell')
+axs[0, 1].plot(timen4, voltn4)
+axs[0, 1].set_title('P=4uw before the cell')
+axs[0, 2].plot(timen8, voltn8)
+axs[0, 2].set_title('P=8uw before the cell')
+axs[1, 0].plot(timen12, voltn12)
+axs[1, 0].set_title('P=12uw before the cell')
+axs[1, 1].plot(timen16, voltn16)
+axs[1, 1].set_title('P=16uw before the cell')
+axs[1, 2].plot(timen20, voltn20)
+axs[1, 2].set_title('P=20uw before the cell')
+for ax in axs.flat:
+    ax.set_xlabel('Time')
+    ax.set_ylabel('Voltage')
+plt.tight_layout()
+plt.show()
+fig, axs = plt.subplots(2, 3, figsize=(12, 6))
+axs[0, 0].plot(timen1,(((volt1)/voltn1)*c4-1)*100)
+axs[0, 0].set_title('P=1uw Absorption')
+axs[0, 1].plot(timen4, (((volt4*c20)/voltn4)-1)*100)
+axs[0, 1].set_title('P=4uw Absorption')
+axs[0, 2].plot(timen8, time8,((volt8*c8)/(voltn8)-1)*100)
+axs[0, 2].set_title('P=8uw Absorption')
+axs[1, 0].plot(timen12, ((volt12*c20)/(voltn12)-1)*100)
+axs[1, 0].set_title('P=12uw Absorption')
+axs[1, 1].plot(timen16, ((volt20*c20/voltn20)-1)*100)
+axs[1, 1].set_title('P=16uw Absorption')
+axs[1, 2].plot(timen20, (((volt20*c20)/(voltn20))-1)*100)
+axs[1, 2].set_title('P=20uw Absorption')
+for ax in axs.flat:
+    ax.set_xlabel('Time')
+    ax.set_ylabel('Absorption %')
+plt.tight_layout()
+plt.show()
+# plt.plot(time8,(volt8*6.11/voltn8)*100)
+# plt.plot(time8,(volt1*6.11/voltn1)*100)
+# plt.plot(time8,(volt4*6.11/voltn4)*100)
+# plt.plot(time8,(volt4*6.11/voltn4)*100)
+# popt20, pcov20= curve_fit(exp_decay, timen20, voltn20, p0=(3,45/3000,-1.5))
+# A_fit, alpha_fit, B = popt20
+# plt.scatter(time20, voltn20, label='p=20')
+# plt.plot(timen20,exp_decay(timen20,*popt20), label='Fit p=20',color='red')
+# print(alpha_fit)
+# plt.plot(time20,((volt20))*(A_fit*np.exp(-alpha_fit*time20)))
